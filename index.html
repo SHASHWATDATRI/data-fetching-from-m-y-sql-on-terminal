@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel - Login</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+        
+        body {
+            background: #1a1a2e;
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        /* Login Card */
+        .login-box, .dashboard {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.5);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.1);
+            text-align: center;
+        }
+
+        .login-box { width: 380px; }
+        .dashboard { width: 80%; display: none; } /* Initially Hidden */
+
+        input {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            background: rgba(255,255,255,0.1);
+            border: 1px solid #444;
+            color: white;
+            border-radius: 5px;
+            outline: none;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background: #e94560;
+            border: none;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            border-radius: 5px;
+            margin-top: 10px;
+        }
+
+        button:hover { background: #ff4d6d; }
+
+        /* Table Styling */
+        table {
+            width: 100%;
+            margin-top: 20px;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 12px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            text-align: left;
+        }
+
+        th { background: #e94560; color: white; }
+        
+        .error { color: #ff4d4d; font-size: 14px; margin-top: 10px; display: none; }
+    </style>
+</head>
+<body>
+
+    <div class="login-box" id="loginBox">
+        <h2>Admin Login</h2>
+        <p style="font-size: 12px; color: #888; margin-bottom: 20px;">Sirf authorized person hi login karein</p>
+        <input type="text" id="adminID" placeholder="Admin ID">
+        <input type="password" id="adminPass" placeholder="Password">
+        <button onclick="checkLogin()">Login to Dashboard</button>
+        <p class="error" id="errorMsg">Galat ID ya Password! Dobara koshish karein.</p>
+    </div>
+
+    <div class="dashboard" id="dashboard">
+        <h2>Admin Dashboard</h2>
+        <p>Swagat hai, Admin! Niche users ka data diya gaya hai:</p>
+        
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>User Name</th>
+                    <th>Email</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>01</td>
+                    <td>Rahul Kumar</td>
+                    <td>rahul@example.com</td>
+                    <td style="color: #00ff00;">Active</td>
+                </tr>
+                <tr>
+                    <td>02</td>
+                    <td>Saniya Mirza</td>
+                    <td>saniya@example.com</td>
+                    <td style="color: #00ff00;">Active</td>
+                </tr>
+                <tr>
+                    <td>03</td>
+                    <td>Amit Singh</td>
+                    <td>amit@example.com</td>
+                    <td style="color: #ffaa00;">Pending</td>
+                </tr>
+            </tbody>
+        </table>
+        
+        <button style="width: 150px; background: #555; margin-top: 30px;" onclick="logout()">Logout</button>
+    </div>
+
+    <script>
+        // Yahan aap apni Admin ID aur Password set kar sakte hain
+        const VALID_ID = "admin123";
+        const VALID_PASS = "pass786";
+
+        function checkLogin() {
+            const idInput = document.getElementById('adminID').value;
+            const passInput = document.getElementById('adminPass').value;
+            const errorMsg = document.getElementById('errorMsg');
+
+            if (idInput === VALID_ID && passInput === VALID_PASS) {
+                // Sahi hone par Login Box hide aur Dashboard show
+                document.getElementById('loginBox').style.display = 'none';
+                document.getElementById('dashboard').style.display = 'block';
+            } else {
+                // Galat hone par error message
+                errorMsg.style.display = 'block';
+            }
+        }
+
+        function logout() {
+            location.reload(); // Page refresh karke wapas login par le jayega
+        }
+    </script>
+
+</body>
+</html>
